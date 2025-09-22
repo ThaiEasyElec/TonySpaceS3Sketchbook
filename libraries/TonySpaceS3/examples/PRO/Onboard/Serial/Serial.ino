@@ -1,0 +1,13 @@
+#include "TonyS_S3.h"
+HardwareSerial HWSerial(NULL);
+void setup() {
+  Serial.begin(115200);
+  Tony.begin();
+  Tony.SerialBegin(&HWSerial,SLOT2,9600);
+}
+void loop() {
+  if(HWSerial.available())
+    Serial.write(HWSerial.read());
+  if(Serial.available())
+    HWSerial.write(Serial.read());
+}
